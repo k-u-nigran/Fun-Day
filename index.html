@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids&Us Nigrán Halloween Fun Day - Advanced</title>
+    
+    <!-- Librerías para export a imagen -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fa;
+            padding: 15px;
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 390px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        /* Header Hero */
+        .hero-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 25px 20px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M20 20c0 11.046-8.954 20-20 20v20h40V20c0-11.046-8.954-20-20-20z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .brand-logo {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .brand-text {
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        
+        .brand-text .letter {
+            display: inline-block;
+        }
+        
+        .brand-text .letter:nth-child(1) { color: #ff6b9d; }
+        .brand-text .letter:nth-child(2) { color: #4ecdc4; }
+        .brand-text .letter:nth-child(3) { color: #45b7d1; }
+        .brand-text .letter:nth-child(4) { color: #96ceb4; }
+        .brand-text .letter:nth-child(5) { color: #feca57; }
+        .brand-text .letter:nth-child(6) { color: #ff9ff3; }
+        .brand-text .letter:nth-child(7) { color: #54a0ff; }
+        
+        .tagline {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .theme-banner {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1em;
+        }
+        
+        /* Quick Info Strip */
+        .quick-info {
+            background: linear-gradient(135deg, #ff6b9d, #feca57);
+            color: white;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            text-align: center;
+        }
+        
+        .info-item {
+            background: rgba(255,255,255,0.15);
+            padding: 12px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .info-label {
+            font-size: 0.75em;
+            opacity: 0.9;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-value {
+            font-size: 0.95em;
+            font-weight: 700;
+        }
+        
+        /* Coordinator Card */
+        .coordinator-card {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            margin: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.3);
+        }
+        
+        .coordinator-title {
+            font-size: 0.8em;
+            opacity: 0.9;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .coordinator-name {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .coordinator-phone {
+            font-size: 1.1em;
+            font-weight: 600;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        /* Content Cards */
+        .content-section {
+            padding: 0 20px 20px;
+        }
+        
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border: 1px solid #f0f0f0;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 20px;
+            font-weight: 700;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card-header .icon {
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        /* Schedule Styles */
+        .schedule-list {
+            list-style: none;
+        }
+        
+        .schedule-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+        
+        .schedule-time {
+            background: linear-gradient(135deg, #ff6b9d, #feca57);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.75em;
+            font-weight: 600;
+            min-width: 85px;
+            text-align: center;
+            margin-right: 15px;
+        }
+        
+        .schedule-activity {
+            flex: 1;
+            font-size: 0.9em;
+            color: #333;
+        }
+        
+        /* Week Plan */
+        .week-days {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .day-item {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+        }
+        
+        .day-item.special {
+            border-left-color: #feca57;
+            background: linear-gradient(135deg, #fff9e6, #fef5d3);
+        }
+        
+        .day-item.event {
+            border-left-color: #ff6b9d;
+            background: linear-gradient(135deg, #ffe6f2, #ffd6e8);
+        }
+        
+        .day-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .day-emoji {
+            font-size: 1.3em;
+            margin-right: 10px;
+        }
+        
+        .day-name {
+            font-weight: 700;
+            color: #333;
+            font-size: 0.95em;
+        }
+        
+        .day-desc {
+            font-size: 0.85em;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .day-note {
+            background: rgba(254, 202, 87, 0.2);
+            color: #b8860b;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.75em;
+            font-weight: 600;
+            margin-top: 8px;
+            text-align: center;
+        }
+        
+        .weather-note {
+            background: rgba(84, 160, 255, 0.2);
+            color: #2563eb;
+        }
+        
+        /* Packing Lists */
+        .packing-section-full {
+            margin-bottom: 25px;
+        }
+        
+        .packing-title-main {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1em;
+            text-align: center;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .packing-items-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .packing-items-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .packing-item-card {
+            background: white;
+            border: 2px solid #f0f0f0;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .item-icon {
+            font-size: 1.5em;
+            margin-bottom: 8px;
+        }
+        
+        .item-text {
+            font-size: 0.8em;
+            color: #333;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        .item-text small {
+            color: #666;
+            font-size: 0.85em;
+            font-weight: 400;
+        }
+        
+        /* Important Box */
+        .important-banner {
+            background: linear-gradient(135deg, #ff6b9d, #ff8a80);
+            color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: 700;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.3);
+        }
+        
+        .important-subtitle {
+            font-size: 0.85em;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        /* Health Alert */
+        .health-alert {
+            background: linear-gradient(135deg, #feca57, #ff9f43);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        /* Audio Materials */
+        .audio-intro {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+        
+        .audio-links {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .age-group {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            border-left: 4px solid #4ecdc4;
+            transition: all 0.3s ease;
+        }
+        
+        .age-group:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(78, 205, 196, 0.2);
+        }
+        
+        .age-title {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+        
+        .audio-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85em;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(78, 205, 196, 0.3);
+        }
+        
+        .audio-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(78, 205, 196, 0.5);
+            text-decoration: none;
+            color: white;
+        }
+        
+        .audio-link:active {
+            transform: translateY(0);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .footer-title {
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .footer-phone {
+            font-size: 1.5em;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+        
+        .footer-subtitle {
+            font-size: 0.85em;
+            opacity: 0.9;
+        }
+        
+        .farewell {
+            background: linear-gradient(135deg, #feca57, #ff9f43);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        /* Export Buttons */
+        .export-buttons {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+        
+        .export-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            min-width: 80px;
+        }
+        
+        .export-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.6);
+        }
+        
+        .export-btn.image-btn {
+            background: linear-gradient(135deg, #ff6b9d, #feca57);
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+        }
+        
+        .export-btn.image-btn:hover {
+            box-shadow: 0 12px 35px rgba(255, 107, 157, 0.6);
+        }
+        
+        .export-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 2000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast.error {
+            background: #dc3545;
+        }
+        
+        @media print {
+            .export-buttons { display: none; }
+            body { background: white; padding: 0; }
+            .container { box-shadow: none; }
+        }
+        
+        @media (max-width: 480px) {
+            .export-buttons {
+                flex-direction: row;
+                bottom: 10px;
+                right: 10px;
+            }
+            
+            .export-btn {
+                padding: 12px 16px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="content-to-export">
+        <!-- Header -->
+        <div class="hero-header">
+            <div class="brand-logo">
+                <div class="brand-text">
+                    <span class="letter">K</span><span class="letter">I</span><span class="letter">D</span><span class="letter">S</span><span class="letter">&</span><span class="letter">U</span><span class="letter">S</span>
+                </div>
+                <div class="tagline">my English</div>
+                <div class="theme-banner">🎃 Halloween Fun Day 🎃</div>
+            </div>
+        </div>
+        
+        <!-- Quick Info -->
+        <div class="quick-info">
+            <div class="info-item">
+                <div class="info-label">Día</div>
+                <div class="info-value">31 de octubre de 2025</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">Horario</div>
+                <div class="info-value">8:30 - 14:00h (con entrada y salida flexible)</div>
+            </div>
+        </div>
+        
+        <!-- Coordinator -->
+        <div class="coordinator-card">
+            <div class="coordinator-title">Kids&Us Nigrán</div>
+            <div class="coordinator-name">Teléfono de contacto</div>
+            <div class="coordinator-phone">📞 685 588 890</div>
+        </div>
+        
+        <!-- Content Sections -->
+        <div class="content-section">
+            
+            <!-- Daily Schedule -->
+            <div class="section-card">
+                <div class="card-header">
+                    <span class="icon">📋</span>
+                    Programa de actividades
+                </div>
+                <div class="card-content">
+                    <ul class="schedule-list">
+                        <li class="schedule-item">
+                            <div class="schedule-time">08:30-08:50</div>
+                            <div class="schedule-activity">Welcome & Free Play</div>
+                        </li>
+                        <li class="schedule-item">
+                            <div class="schedule-time">08:50-09:00</div>
+                            <div class="schedule-activity">Assembly</div>
+                        </li>
+                        <li class="schedule-item">
+                            <div class="schedule-time">09:00-10:30</div>
+                            <div class="schedule-activity">Little Chef</div>
+                        </li>
+                        <li class="schedule-item">
+                            <div class="schedule-time">10:30-11:00</div>
+                            <div class="schedule-activity">Games</div>
+                        </li>
+                        <li class="schedule-item">
+                            <div class="schedule-time">11:00-11:30</div>
+                            <div class="schedule-activity">Breakfast</div>
+                        </li>
+                        <li class="schedule-item">
+                            <div class="schedule-time">11:30-12:00</div>
+                            <div class="schedule-activity">Storytelling</div>
+                        </li>
+                        <li class="schedule-item">
+                            <div class="schedule-time">12:00-13:00</div>
+                            <div class="schedule-activity">Crafts</div>
+                        </li>
+                        <li class="schedule-item">
+                            <div class="schedule-time">13:00-13:30</div>
+                            <div class="schedule-activity">Pumpking decoration</div>
+                        </li>
+                        <li class="schedule-item">
+                            <div class="schedule-time">13:30-14:00</div>
+                            <div class="schedule-activity">Free Play & Goodbye</div>
+                    </ul>
+                </div>
+            </div>
+            
+                    Qué Traer
+                </div>
+                <div class="card-content">
+                    <div class="packing-section-full">
+                        <div class="packing-title-main">🎃Traer Puesto desde Casa</div>
+                        <div class="packing-items-row">
+                            <div class="packing-item-card">
+                                <div class="item-icon">👻</div>
+                                <div class="item-text">Disfraz de halloween (de preferencia sin elementos que puedan causar conflicto) </div>
+                            </div>
+                            <div class="packing-item-card">
+                                <div class="item-icon">👟</div>
+                                <div class="item-text">Zapatos cómodos/deportivos</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="packing-section-full">
+                        <div class="packing-title-main">🎒 Una mochila con:</div>
+                        <div class="packing-items-grid">
+                            <div class="packing-item-card">
+                                <div class="item-icon">💧</div>
+                                <div class="item-text">Botella de agua<br><small>(con nombre)</small></div>
+                            </div>
+                            <div class="packing-item-card">
+                                <div class="item-icon">🧥</div>
+                                <div class="item-text">Sudadera</div>
+            </div>
+            
+            <!-- Important Notice -->
+            <div class="important-banner">
+                🍎 NO ES NECESARIO QUE TRAIGAN MERIENDA DE MEDIA MAÑANA a menos que os apetezca que coma algo específico
+                <div class="important-subtitle">para evitar pérdidas</div>
+            </div>
+            </div>
+            
+            <!-- Health Alert -->
+            <div class="section-card">
+                <div class="card-header">
+                    <span class="icon">🩺</span>
+                    Información Médica
+                </div>
+                <div class="card-content">
+                    <div class="health-alert">
+                        Avisar de alergias, intolerancias o problemas de salud a tomar en cuenta
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- Footer Contact -->
+        <div class="footer">
+            <div class="footer-title">📞 Contacto para Dudas</div>
+            <div class="footer-phone">685 588 890</div>
+            <div class="footer-subtitle">Kids&Us Nigrán</div>
+        </div>
+        
+        <!-- Farewell Message -->
+        <div class="farewell">
+            ¡Tenemos muchas ganas de disfrutar este Fun Day especial de Halloween con vosotros! 🎃 👻 🧙
+        </div>
+    </div>
+    
+    <!-- Export Buttons -->
+    <div class="export-buttons">
+        <button class="export-btn" onclick="exportToPDF()" title="Exportar a PDF">
+            📄 PDF
+        </button>
+        <button class="export-btn image-btn" onclick="exportToImage()" title="Exportar a Imagen">
+            📷 IMG
+        </button>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+    
+    <script>
+        // Función para mostrar notificaciones
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${isError ? 'error' : ''} show`;
+            
+            setTimeout(() => {
+                toast.className = 'toast';
+            }, 3000);
+        }
+        
+        // Función para exportar a PDF
+        function exportToPDF() {
+            try {
+                window.print();
+                showToast('¡PDF generado! Guarda como PDF en el diálogo de impresión.');
+            } catch (error) {
+                showToast('Error al generar PDF. Intenta de nuevo.', true);
+            }
+        }
+        
+        // Función para exportar a imagen
+        async function exportToImage() {
+            const button = document.querySelector('.image-btn');
+            const originalContent = button.innerHTML;
+            
+            try {
+                // Mostrar loading
+                button.disabled = true;
+                button.innerHTML = '<div class="loading"></div>';
+                
+                // Obtener el elemento a capturar
+                const element = document.getElementById('content-to-export');
+                
+                // Configuración optimizada para html2canvas
+                const canvas = await html2canvas(element, {
+                    useCORS: true,
+                    allowTaint: false,
+                    backgroundColor: '#f5f7fa',
+                    scale: 2, // Mayor calidad
+                    width: element.scrollWidth,
+                    height: element.scrollHeight,
+                    scrollX: 0,
+                    scrollY: 0,
+                    windowWidth: element.scrollWidth,
+                    windowHeight: element.scrollHeight,
+                    onclone: function(clonedDoc) {
+                        // Ajustar estilos en el documento clonado para mejor calidad
+                        const clonedElement = clonedDoc.getElementById('content-to-export');
+                        if (clonedElement) {
+                            clonedElement.style.transform = 'scale(1)';
+                            clonedElement.style.transformOrigin = 'top left';
+                        }
+                    }
+                });
+                
+                // Convertir canvas a blob
+                canvas.toBlob(function(blob) {
+                    if (blob) {
+                        // Generar nombre de archivo con fecha
+                        const date = new Date();
+                        const dateStr = date.toISOString().split('T')[0];
+                        const filename = `Kids&Us_Summer_Camp_${dateStr}.png`;
+                        
+                        // Descargar usando FileSaver
+                        saveAs(blob, filename);
+                        
+                        showToast('¡Imagen descargada exitosamente!');
+                    } else {
+                        throw new Error('Error al generar la imagen');
+                    }
+                }, 'image/png', 0.95);
+                
+            } catch (error) {
+                console.error('Error al exportar imagen:', error);
+                showToast('Error al generar imagen. Intenta con captura de pantalla.', true);
+            } finally {
+                // Restaurar botón
+                button.disabled = false;
+                button.innerHTML = originalContent;
+            }
+        }
+        
+        // Verificar si las librerías están cargadas
+        window.addEventListener('load', function() {
+            if (typeof html2canvas === 'undefined') {
+                showToast('Error: Librería html2canvas no cargada. Usa captura de pantalla.', true);
+            }
+            if (typeof saveAs === 'undefined') {
+                showToast('Error: Librería FileSaver no cargada.', true);
+            }
+        });
+        
+        // Prevenir errores de CORS en desarrollo
+        if (window.location.protocol === 'file:') {
+            console.warn('Advertencia: Para mejor funcionamiento, abre desde un servidor HTTP.');
+        }
+    </script>
+</body>
+</html>
